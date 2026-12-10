@@ -161,6 +161,42 @@ font-size:10.5px;line-height:1.35;color:#4c5a6b}
 .bd .hchip.cr b{color:#a05a12}
 .bd .hchip.od{background:#f2f4f7;border-color:#e2e7ee;color:#6b7787}
 .bd .hnote{display:block;font-size:10px;line-height:1.5;color:#97a2b0}
+/* 债基体检卡：四只 × 五条标准，放今日汇总页风险提示之后。
+   绿黄红只表示「达标/瑕疵/不达标」，与涨跌红绿无关，卡片内自带图例。 */
+.bc{background:var(--card);border-radius:12px;padding:11px 15px 9px;margin-bottom:12px;
+box-shadow:0 1px 4px rgba(20,30,50,.06);border-left:5px solid #1e4a9c}
+.bc .bch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.bc .bch .lb{font-size:10px;letter-spacing:1.5px;color:#1e4a9c;font-weight:800}
+.bc .bch .asof{font-size:10px;color:var(--sub);white-space:nowrap}
+.bc .bcr{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;align-items:center;
+gap:9px;padding:6px 0;border-bottom:1px solid #eef2f7}
+.bc .bcr:last-of-type{border-bottom:0}
+.bc .bcr.bh{padding:2px 0 4px;border-bottom:1px solid #dde5f0;font-size:9.5px;color:#9aa3b0;letter-spacing:.5px}
+.bc .bcr.bh .n{font-size:9.5px;font-weight:600}
+.bc .bcr.bh .m{font-size:10px;letter-spacing:1px}
+.bc .bcr.bh .s{font-size:9.5px;text-align:right}
+.bc .n{min-width:0}
+.bc .n b{font-size:13px;font-weight:700;color:#27323f}
+.bc .n i.bkb{margin-left:5px}
+.bc .n .fl{display:block;font-style:normal;font-size:10.5px;line-height:1.5;color:#8a94a3;margin-top:1px}
+.bc .m{display:flex;gap:3px}
+.bc .m i{width:9px;height:9px;border-radius:2px;display:block}
+.bc .m i.g,.bcf i.g{background:#0f9d58}
+.bc .m i.y,.bcf i.y{background:#e0a800}
+.bc .m i.r,.bcf i.r{background:#e0392f}
+.bc .s{text-align:right;font-variant-numeric:tabular-nums;color:#5b6b80;white-space:nowrap}
+.bc .s b{font-size:14px;font-weight:800}
+.bc .s small{font-size:10px;color:#9aa3b0}
+.bc .bcr.ok .s b{color:#0f9d58}
+.bc .bcr.warn .s b{color:#c98a00}
+.bc .bcr.bad .s b{color:#e0392f}
+.bc .bcact{font-size:10.5px;line-height:1.6;color:#5b6b80;background:#f6f9fd;
+border-radius:7px;padding:5px 9px;margin-top:6px}
+.bc .bcf{display:flex;align-items:center;justify-content:space-between;gap:8px;
+margin-top:6px;font-size:10px;color:#9aa3b0}
+.bc .bcf i{display:inline-block;width:7px;height:7px;border-radius:1px;margin:0 3px 0 7px;vertical-align:0}
+.bc .bcf i:first-child{margin-left:0}
+.bc .bcf a{color:#1e4a9c;font-weight:700;text-decoration:none}
 .tmr{margin-top:16px;background:var(--card);border-radius:12px;padding:12px 14px;
 box-shadow:0 1px 3px rgba(20,30,50,.05)}
 .tmr .lb{font-size:10px;letter-spacing:1.5px;color:var(--sub);margin-bottom:8px}
@@ -227,6 +263,16 @@ border-bottom:1px solid #f0dbd6}
 .adv li{flex-direction:column;gap:1px;padding:7px 0;font-size:12.5px;line-height:1.7}
 .adv li>b{width:auto;font-size:11px;letter-spacing:.5px}
 .risk{padding:11px 13px 8px;border-radius:10px;margin-bottom:10px;border-left-width:4px}
+.bc{padding:10px 11px 8px;border-radius:10px;margin-bottom:10px;border-left-width:4px}
+.bc .bch .asof{font-size:9px}
+.bc .bcr{grid-template-columns:minmax(0,1fr) auto 34px;gap:7px;padding:6px 0}
+.bc .n b{font-size:12.5px}
+.bc .n .fl{font-size:10px;line-height:1.5}
+.bc .m{gap:2px}
+.bc .m i{width:8px;height:8px}
+.bc .s b{font-size:13px}
+.bc .bcact{font-size:10px}
+.bc .bcf{font-size:9.5px}
 .risk li{font-size:12px;line-height:1.7;padding:6px 0 6px 14px}
 .pgtop{display:flex;position:sticky;top:0;z-index:40;background:var(--bg);
 padding:0;margin:0 0 9px;border-bottom:1px solid var(--line)}
@@ -271,6 +317,7 @@ box-shadow:0 1px 4px rgba(30,74,156,.26)}
 <div class="concl"><div class="lb">今日事件</div><h2>放量普涨却留长上影：科创50盘中涨近7%收+0.44%，30年国债期货+0.41%领涨、10年国债收益率1.5225%破历史新低</h2><p>收盘：上证3652.71（<b class="up">+0.49%</b>）、深成10795.10（<b class="up">+1.20%</b>）、创业板2339.31（<b class="up">+1.52%</b>）、科创50 1387.14（<b class="up">+0.44%</b>）；两市成交16673亿，较昨日放量2455亿；上涨4671只、下跌786只，62涨停6跌停。主力净流入：上证+116.8亿、深成+113.6亿、创业板+71.2亿、科创50+34.0亿。</p><ul class="ev"><li class="hd"><span class="e">事件</span><span class="i">影响</span><span class="l">为什么这样传导</span></li><li><span class="e">美联储12-10凌晨加息25bp至<b class="hl">4.00%</b>—<b class="hl">4.25%</b>，12:0全票通过；点阵图超预期鹰派</span><span class="i">18名官员中17人预计2027年再加息两至三次，2027年底利率预测中值由<b class="hl">4.1%</b>上调至<b class="hl">4.6%</b>，降息推迟到2028年；道指盘中一度跌超500点后收复，三大指数收盘接近平盘，黄金涨超<b class="up">2%</b>破3800美元、白银涨超<b class="up">4%</b></span><span class="l">利率见顶预期落空 · 分母不降反升，成长股估值本该承压；但「靴子落地」当天观望资金反而回流，这就是今天高开冲高的直接来源——利空出尽比利好更有爆发力</span></li><li><span class="e">A股放量普涨后午后跳水，三大指数涨幅腰斩，留下长上影</span><span class="i">沪指<b class="up">+0.49%</b>、深成<b class="up">+1.20%</b>、创业板<b class="up">+1.52%</b>（盘中最高<b class="up">+4.04%</b>）、科创50 盘中一度涨近<b class="up">7%</b>收<b class="up">+0.44%</b>；两市1.67万亿放量2455亿；4671涨786跌，涨停62家跌停6家</span><span class="l">天量换手 · 买的和卖的在同一天成交，量能放大只说明分歧变大，不等于资金单向流入；涨跌家数<b class="dn">83%</b>上涨说明是普涨修复，但上影线说明上方套牢盘没被消化</span></li><li><span class="e">大消费全线爆发：旅游酒店、食品饮料领涨两市</span><span class="i">旅游及景区行业<b class="up">+6.32%</b>、酒店餐饮<b class="up">+5.28%</b>居行业前两位；黄酒概念<b class="up">+6.11%</b>、休闲食品<b class="up">+3.93%</b>；西安饮食7天5板、会稽山4连板、峨眉山A/西藏旅游2连板，西域旅游20CM涨停</span><span class="l">假期订单预期 · 同程12-08报告显示「元旦/跨年」搜索热度月环比<b class="up">+284%</b>、「请4休9」拼假带动机票酒店起量；先炒预订量、后看财报兑现，属于预期先行、业绩滞后的典型炒作节奏</span></li><li><span class="e">五部门联合印发《乳制品产业提质升级指导意见》，提出2030年乳业全面提质升级</span><span class="i">政策指向供给侧高端化、国产替代、开放出海；一鸣食品、贝因美、千味央厨、舍得酒业、酒鬼酒涨停，会稽山4连板带动黄酒</span><span class="l">供给侧升级 · 门槛抬高后龙头先受益、小票跟风；乳业成本端（原奶）仍在低位，利润弹性来自产品结构上移而不是涨价</span></li><li><span class="e">债市连续走强，超长端独自偏强，10年国债收益率盘中破历史新低</span><span class="i">30年国债期货主力<b class="up">+0.41%</b>报119.26、10年<b class="up">+0.10%</b>报110.515；10年国债活跃券<b class="hl">1.5225%</b>（-1.25BP）、30年<b class="hl">1.9385%</b>（-1.9BP）；隔夜Shibor <b class="hl">1.252%</b>、14天<b class="hl">1.284%</b>创2020年5月以来新低</span><span class="l">短端便宜→机构加杠杆买长债 · 隔夜资金贴着政策利率下沿，票息不够就靠久期赚价差；所以30年涨得比10年多——久期越长，同样的利率下行放大出的价格涨幅越大</span></li><li><span class="e">11月通胀数据公布：CPI同比<b class="up">+0.7%</b>、PPI同比<b class="dn">-2.2%</b></span><span class="i">CPI前值<b class="up">+0.2%</b>，反弹主要来自蔬菜季节性上涨与低基数；PPI低于预期的<b class="dn">-2.0%</b></span><span class="l">通胀不构成约束 · 名义增长偏弱意味着货币不敢收紧，债市有底；PPI连续为负也说明上游还在去库存，周期股只有交易性机会</span></li><li><span class="e">半导体设备景气度被两度上修，但股价冲高回落</span><span class="i">高盛将2026年全球晶圆制造设备支出预测上调至1550亿美元；SEMI预计2026年半导体设备销售额1820亿美元、同比<b class="up">+35.1%</b>；臻宝科技20CM涨停、诚邦股份3连板、快克智能2连板；科创半导体ETF华夏成交265.24亿刷历史天量，涨幅从<b class="up">15.38%</b>回落至<b class="dn">2.21%</b></span><span class="l">资本开支上修 · 设备订单先于业绩，但265亿天量+涨幅腰斩说明抢筹与获利了结在同一只ETF里对冲；产业逻辑没变，短期是筹码问题</span></li><li><span class="e">国际油价跌破90美元，顺周期退潮；银行午后翻红</span><span class="i">布伦特89.70美元/桶、WTI 82.01美元/桶；炼化及贸易<b class="dn">-2.30%</b>居跌幅首位，航运港口、航海装备同步走弱；港股则是科技强、大盘弱：恒生科技指数<b class="up">+0.74%</b>报3549.10、恒生指数<b class="dn">-0.08%</b>报22424.43</span><span class="l">顺周期退潮 · 油价回落直接压炼化利润预期，资金从高股息/周期防御切向消费与成长；这也是「消费涨、银行翻红、科技回落」三者同时出现的原因——存量资金在板块间挪，不是全面加仓</span></li></ul></div>
 <div class="adv" id="adv"><div class="lb">今日建议</div><p class="lead">今天是「靴子落地后的情绪修复」，但上影线很扎眼：科创50盘中涨近<b class="up">7%</b>收<b class="hl">0.44%</b>，科创半导体ETF成交265亿天量却只涨<b class="up">2.21%</b>。放量普涨是真的，获利了结也是真的。</p><ul><li><b>科技成长</b><span>美联储加息落地+高盛上调设备支出，两条线一起把科创50顶到盘中近<b class="hl">7%</b>；但午后跳水说明上方套牢盘在12-04那根大阴线附近。设备/存储链有产业催化（SEMI预计设备销售额<b class="up">+35.1%</b>），光模块链靠海外订单，今天前者强、后者分化：科创半导体ETF <b class="up">+2.21%</b>、财通科创LOF <b class="up">+1.15%</b>、华泰柏瑞质量成长 <b class="up">+1.74%</b>（确认）、鹏华创新未来 <b class="dn">-0.14%</b>（确认）。</span></li><li><b>主题仓</b><span>大消费是今天唯一有硬催化的方向：旅游及景区<b class="up">+6.32%</b>、酒店餐饮<b class="up">+5.28%</b>，但你的持仓里没有纯消费品种，最接近的是传媒ETF <b class="up">+1.47%</b>（游戏影视受益跨年档期）和恒生科技ETF <b class="up">+1.60%</b>（港股科技修复）。卫星ETF <b class="dn">-0.63%</b>是唯一收绿的，航展催化已过、资金撤出；自由现金流ETF <b class="hl">0.00%</b>横盘，油价跌对它是中性偏空（中国海油占<b class="hl">10.3%</b>）。</span></li><li><b>债券</b><span>30年国债期货<b class="up">+0.41%</b>领涨、10年国债收益率破历史新低到<b class="hl">1.5225%</b>，纯债今天普遍收正：广发景秀 <b class="up">+0.09%</b>（确认）、中信保诚稳达 <b class="up">+0.07%</b>（确认）、汇安鼎利 <b class="dn">-0.01%</b>（确认）、金信民兴 <b class="dn">-0.81%</b>（确认）。但要提醒：债市已连续小牛、盈利盘厚，中央经济工作会议通稿随时可能改变短期方向，久期最长的广发景秀波动也最大。</span></li></ul></div>
 
+<div class="bc" id="bc"><div class="bch"><span class="lb">债基体检 · 五条标准</span><span class="asof">2026 三季报 / 中报 ｜ 12/10</span></div><div class="bcr bh"><span class="n">产品（小字＝坑在哪）</span><span class="m">①②③④⑤</span><span class="s">达标</span></div><div class="bcr ok"><span class="n"><b>广发景秀</b><i class="bkb lv">利率债</i><em class="fl">规模一年 0.84 亿 → 117.2 亿，机构占 89.7%</em></span><span class="m"><i class="g" title="①曲线形态"></i><i class="g" title="②杠杆"></i><i class="g" title="③品种分布"></i><i class="g" title="④前五大"></i><i class="y" title="⑤持有人·规模"></i></span><span class="s"><b>4</b><small>/5</small></span></div><div class="bcr warn"><span class="n"><b>中信保诚</b><i class="bkb cr">二永+信用</i><em class="fl">二永债约六成、杠杆曾到 123.2%，半年规模 28 倍、个人占 84%</em></span><span class="m"><i class="g" title="①曲线形态"></i><i class="y" title="②杠杆"></i><i class="y" title="③品种分布"></i><i class="g" title="④前五大"></i><i class="r" title="⑤持有人·规模"></i></span><span class="s"><b>3</b><small>/5</small></span></div><div class="bcr bad"><span class="n"><b>汇安鼎利</b><i class="bkb cr">信用债</i><em class="fl">中票 88.2% 且前五全山东城投，单一机构持 72.84%</em></span><span class="m"><i class="y" title="①曲线形态"></i><i class="g" title="②杠杆"></i><i class="r" title="③品种分布"></i><i class="r" title="④前五大"></i><i class="r" title="⑤持有人·规模"></i></span><span class="s"><b>2</b><small>/5</small></span></div><div class="bcr bad"><span class="n"><b>金信民兴</b><i class="bkb cr">信用债</i><em class="fl">单日 −4.42%、近一年 −14.86%，赎回踩踏还没停</em></span><span class="m"><i class="r" title="①曲线形态"></i><i class="g" title="②杠杆"></i><i class="r" title="③品种分布"></i><i class="y" title="④前五大"></i><i class="r" title="⑤持有人·规模"></i></span><span class="s"><b>1</b><small>/5</small></span></div><div class="bcact">处置：广发持有｜中信盯规模与赎回｜汇安优先换｜金信反弹分批走（不构成投资建议）</div><div class="bcf"><span><i class="g"></i>达标 <i class="y"></i>瑕疵 <i class="r"></i>不达标</span><span class="lg"><a href="bond.html">看完整五条体检单 ›</a></span></div></div>
 <div class="kinds" id="kinds"><span class="lb">只看</span><div class="seg"><button class="on" data-k="all">全部</button><button data-k="onshore">场内</button><button data-k="offshore">场外</button></div></div>
 </div>
 <div class="pg on" id="pgHold">
