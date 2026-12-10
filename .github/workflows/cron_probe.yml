@@ -1,0 +1,11 @@
+name: cron-probe
+on:
+  schedule:
+    - cron: "57 13 * * *"
+    - cron: "7 14 * * *"
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "fired ${{ github.event.schedule }} at $(date -u +%FT%TZ)"
